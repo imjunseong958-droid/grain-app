@@ -6,14 +6,17 @@
   "description": "GRAIN-APP (grain-app-0007) — Native TypeScript Desktop Control Surface for GRAIN-AI over NDJSON JSON-RPC 2.0 (grain-rpc/0007)",
   "scripts": {
     "build": "pnpm --filter @grain/app-rpc build && pnpm --filter @grain/app-bridge build && pnpm --filter @grain/app-ui build && pnpm --filter @grain/app-desktop build",
+    "lint": "biome lint packages",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
+    "verify:lean": "(cd lean && lake build GrainAppProofs && lake env lean --run ExportWitnesses.lean | diff -u golden_witnesses.json -)",
     "dev:ui": "pnpm --filter @grain/app-ui dev",
     "dev:desktop": "pnpm --filter @grain/app-rpc build && pnpm --filter @grain/app-bridge build && pnpm --filter @grain/app-desktop dev",
     "start": "pnpm build && pnpm --filter @grain/app-desktop start",
     "clean": "rm -rf packages/*/dist packages/*/dist-electron packages/*/*.tsbuildinfo"
   },
   "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
     "typescript": "^5.8.3",
     "@types/node": "^22.15.0"
   },

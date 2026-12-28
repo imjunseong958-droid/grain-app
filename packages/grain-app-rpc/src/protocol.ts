@@ -112,6 +112,31 @@ export function isValidTransport(t: string): t is TransportKind {
   return t === "stdio" || t === "unix" || t === "tcp";
 }
 
+export const ALLOWED_IPC_CHANNELS = [
+  "grain:status",
+  "grain:rpc",
+  "grain:daemon:start",
+  "grain:daemon:stop",
+  "grain:git:inspect",
+  "grain:workspace:defaults",
+  "grain:workspace:pick",
+] as const;
+
+export type IpcChannel = (typeof ALLOWED_IPC_CHANNELS)[number];
+
+export function isAllowedIpcChannel(ch: string): ch is IpcChannel {
+  return (ALLOWED_IPC_CHANNELS as readonly string[]).includes(ch);
+}
+
+export type AppLayer = "rpc" | "bridge" | "desktop" | "ui";
+
+export function canLayerDependOn(fromLayer: AppLayer, toLayer: AppLayer): boolean {
+  if (fromLayer === "bridge" && toLayer === "rpc") return true;
+  if (fromLayer === "desktop" && (toLayer === "rpc" || toLayer === "bridge")) return true;
+  if (fromLayer === "ui" && toLayer === "rpc") return true;
+  return false;
+}
+
 // --- Wire result types matching grain-cog-0007 (grain-rpc/0007) ---
 
 export interface GrainVersionResult {

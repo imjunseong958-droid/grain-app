@@ -16,9 +16,13 @@
 
 ```bash
 pnpm install
+pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
+
+# Verify pure zero-axiom Lean 4 protocol & layer proofs + golden witnesses
+pnpm verify:lean
 
 # Launch desktop app (auto-discovers ../grain-cog/target/release/graind and ../grain-cli/bin/grain)
 pnpm start

@@ -53,7 +53,7 @@ export class GrainRpcClient {
   ) {
     this.writer = writer;
     this.closers = closers;
-    this.rl = readline.createInterface({ input: reader, crlfDelay: Infinity });
+    this.rl = readline.createInterface({ input: reader, crlfDelay: Number.POSITIVE_INFINITY });
 
     this.rl.on("line", (line) => {
       if (!line.trim()) return;
