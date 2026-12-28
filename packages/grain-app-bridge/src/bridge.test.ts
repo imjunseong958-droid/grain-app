@@ -16,20 +16,20 @@ test("bridge connects to local graind when available", async (t) => {
 
   try {
     const status = await bridge.getStatus();
-    assert.equal(status.appVersion, "grain-app-0008");
-    assert.equal(status.protocol, "grain-rpc/0008");
+    assert.equal(status.appVersion, "grain-app-0009");
+    assert.equal(status.protocol, "grain-rpc/0009");
     assert.equal(status.transport, "stdio");
     assert.equal(status.health?.status, "ok");
     assert.equal(status.health?.kv_cache_bytes, 0);
     assert.equal(status.health?.sgd_steps, 0);
-    assert.equal(status.version?.version_serial, "grain-cog-0008");
+    assert.equal(status.version?.version_serial, "grain-cog-0009");
 
     const verified = await bridge.callRpc<{ ok: boolean; passed: number; total: number }>(
       "grain.verify_all",
     );
     assert.equal(verified.ok, true);
-    assert.equal(verified.passed, 45);
-    assert.equal(verified.total, 45);
+    assert.equal(verified.passed, 51);
+    assert.equal(verified.total, 51);
 
     const ws = await bridge.callRpc<{ ok: boolean; strict_self_acceleration: boolean }>(
       "rsi.wake_sleep",
@@ -38,10 +38,17 @@ test("bridge connects to local graind when available", async (t) => {
     assert.equal(ws.strict_self_acceleration, true);
 
     const cmp = await bridge.callRpc<{ ok: boolean; hot_swapped: boolean }>(
-      "compiler.optimize_swap",
+      "compiler.simd_hotswap",
+      { elements: 8192 },
     );
     assert.equal(cmp.ok, true);
     assert.equal(cmp.hot_swapped, true);
+
+    const autoRsi = await bridge.callRpc<{ ok: boolean; safety_violations_blocked: number }>(
+      "rsi.autopoietic_cycle",
+    );
+    assert.equal(autoRsi.ok, true);
+    assert.equal(autoRsi.safety_violations_blocked, 5);
   } finally {
     await bridge.close();
   }
