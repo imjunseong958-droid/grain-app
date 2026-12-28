@@ -1,7 +1,7 @@
-export const APP_VERSION_SERIAL = "grain-app-0007" as const;
-export const CLI_TARGET = "grain-cli-0007" as const;
-export const ENGINE_TARGET = "grain-cog-0007" as const;
-export const PROTOCOL_VERSION = "grain-rpc/0007" as const;
+export const APP_VERSION_SERIAL = "grain-app-0008" as const;
+export const CLI_TARGET = "grain-cli-0008" as const;
+export const ENGINE_TARGET = "grain-cog-0008" as const;
+export const PROTOCOL_VERSION = "grain-rpc/0008" as const;
 
 export type TransportKind = "stdio" | "unix" | "tcp";
 export type BurnsideKind = "necklace" | "cube" | "graph";
@@ -137,7 +137,7 @@ export function canLayerDependOn(fromLayer: AppLayer, toLayer: AppLayer): boolea
   return false;
 }
 
-// --- Wire result types matching grain-cog-0007 (grain-rpc/0007) ---
+// --- Wire result types matching grain-cog-0008 (grain-rpc/0008) ---
 
 export interface GrainVersionResult {
   version_serial: string;
@@ -212,4 +212,54 @@ export interface PortStatsResult {
   remaining: number;
   total_budget: number;
   per_port_queries: Record<string, number>;
+}
+
+export interface WakeSleepResult {
+  ok: boolean;
+  wake1_attempts: number;
+  wake2_attempts: number;
+  strict_self_acceleration: boolean;
+  evolved_macros_count: number;
+  sleep1_concepts: number;
+  sleep2_concepts: number;
+  sgd_steps: number;
+  kv_cache_bytes: number;
+}
+
+export interface PerceptBenchmarkResult {
+  ok: boolean;
+  grain_ppm_acc: number;
+  sgd_ppm_acc: number;
+  grain_wav_acc: number;
+  ppm_speedup_vs_sgd: number;
+  ppm_pruned_all_noise: boolean;
+  wav_pruned_all_noise: boolean;
+  sgd_steps: number;
+  kv_cache_bytes: number;
+}
+
+export interface SheafMergeResult {
+  ok: boolean;
+  quorum_safe: boolean;
+  zero_poison: boolean;
+  exact_quarantine: boolean;
+  rs_recovered: boolean;
+  quarantined_nodes: number[];
+  h0_global_section: string[];
+  sgd_steps: number;
+  kv_cache_bytes: number;
+}
+
+export interface CompilerSwapResult {
+  ok: boolean;
+  hot_swapped: boolean;
+  bit_exact_verified: boolean;
+  orig_cost: number;
+  opt_cost: number;
+  orig_muls: number;
+  opt_muls: number;
+  runtime_speedup: number;
+  lean_certificate: string;
+  sgd_steps: number;
+  kv_cache_bytes: number;
 }

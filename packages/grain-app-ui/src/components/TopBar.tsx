@@ -20,10 +20,10 @@ export function TopBar() {
             GRAIN-APP
           </span>
           <span className="rounded bg-zinc-800/90 px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">
-            {status?.appVersion ?? "grain-app-0007"}
+            {status?.appVersion ?? "grain-app-0008"}
           </span>
           <span className="hidden rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-[11px] text-zinc-500 sm:inline">
-            {status?.protocol ?? "grain-rpc/0007"}
+            {status?.protocol ?? "grain-rpc/0008"}
           </span>
         </div>
 
@@ -95,7 +95,7 @@ export function TopBar() {
           className="inline-flex items-center gap-1.5 rounded-md bg-emerald-600/90 px-2.5 py-1 text-xs font-medium text-white transition hover:bg-emerald-500 disabled:opacity-50"
         >
           <ShieldCheck className="h-3.5 w-3.5" />
-          Verify 36/36
+          Verify 45/45
         </button>
 
         <button
