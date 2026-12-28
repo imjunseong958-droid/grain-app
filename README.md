@@ -34,3 +34,7 @@ Environment overrides:
 - `GRAIND_SOCKET`: Unix socket path (default `/tmp/graind.sock`).
 
 Releases and wire protocols follow 4-digit zero-padded serials (`grain-app-0008`, `grain-rpc/0008`), matching `grain-cog` and `grain-cli`.
+
+## License
+
+Non-commercial research & evaluation use only. Commercial use, hosted SaaS/API deployment, and paid redistribution are prohibited without prior written permission. See [`LICENSE`](./LICENSE).
