@@ -1,0 +1,21 @@
+{
+  "name": "@grain/app-desktop",
+  "version": "0.0.7",
+  "private": true,
+  "type": "module",
+  "main": "./dist-electron/main.js",
+  "dependencies": {
+    "@grain/app-bridge": "workspace:*",
+    "@grain/app-rpc": "workspace:*"
+  },
+  "devDependencies": {
+    "electron": "^35.2.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.preload.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.preload.json --noEmit",
+    "dev": "pnpm build && GRAIN_APP_DEV_URL=http://localhost:5173 electron .",
+    "start": "pnpm build && electron .",
+    "test": "pnpm typecheck"
+  }
+}

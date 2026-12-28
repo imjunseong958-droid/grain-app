@@ -1,0 +1,124 @@
+import { FolderGit2, FolderPlus, Gauge, Network, ScanSearch, Sparkles } from "lucide-react";
+import { useGrainStore } from "../store/useGrainStore.ts";
+
+function basename(p: string): string {
+  const parts = p.split("/").filter(Boolean);
+  return parts[parts.length - 1] ?? p;
+}
+
+export function Sidebar() {
+  const {
+    workspaces,
+    activeWorkspace,
+    busy,
+    setActiveWorkspace,
+    addWorkspace,
+    runRpc,
+    runVerifyAll,
+  } = useGrainStore();
+
+  return (
+    <aside className="flex w-60 shrink-0 flex-col border-r border-zinc-800/80 bg-[#0b0e14]">
+      <div className="flex items-center justify-between px-3 py-2.5">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+          Workspaces
+        </span>
+        <button
+          type="button"
+          onClick={() => void addWorkspace()}
+          className="rounded p-1 text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-200"
+          title="Add local workspace folder"
+        >
+          <FolderPlus className="h-3.5 w-3.5" />
+        </button>
+      </div>
+
+      <div className="flex flex-col gap-0.5 px-2">
+        {workspaces.length === 0 ? (
+          <div className="rounded-md border border-dashed border-zinc-800 px-3 py-4 text-center text-xs text-zinc-500">
+            No workspace selected
+          </div>
+        ) : (
+          workspaces.map((ws) => {
+            const active = ws === activeWorkspace;
+            return (
+              <button
+                key={ws}
+                type="button"
+                onClick={() => setActiveWorkspace(ws)}
+                className={`flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition ${
+                  active
+                    ? "bg-emerald-500/15 font-medium text-emerald-200 ring-1 ring-emerald-500/30"
+                    : "text-zinc-400 hover:bg-zinc-800/60 hover:text-zinc-200"
+                }`}
+                title={ws}
+              >
+                <FolderGit2 className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">{basename(ws)}</span>
+              </button>
+            );
+          })
+        )}
+      </div>
+
+      <div className="mt-5 px-3 py-2">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+          Quick Actions
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-1 px-2 text-xs">
+        <button
+          type="button"
+          disabled={busy || !activeWorkspace}
+          onClick={() => void runRpc("site.scan", { root: activeWorkspace })}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <ScanSearch className="h-3.5 w-3.5 text-sky-400" />
+          Scan Site Oracle
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runVerifyAll()}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+          36-Engine Self-Test
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("kernel.simd_bench", { dim: 256, iters: 200 })}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Gauge className="h-3.5 w-3.5 text-amber-400" />
+          NEON SIMD Bench
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() =>
+            void runRpc("cluster.consensus", {
+              message: [17, 42, 108, 255],
+              corrupt_indices: [1, 6],
+            })
+          }
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Network className="h-3.5 w-3.5 text-violet-400" />
+          Byzantine RS(8,4)
+        </button>
+      </div>
+
+      <div className="mt-auto border-t border-zinc-800/80 p-3 font-mono text-[10px] text-zinc-500">
+        <div>Rust · grain-cog-0007</div>
+        <div>Go · grain-cli-0007</div>
+        <div>TS · grain-app-0007</div>
+      </div>
+    </aside>
+  );
+}
