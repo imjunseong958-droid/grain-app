@@ -85,7 +85,7 @@ export function Sidebar() {
           className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
         >
           <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-          36-Engine Self-Test
+          51-Engine Self-Test
         </button>
 
         <button
@@ -174,18 +174,48 @@ export function Sidebar() {
         <button
           type="button"
           disabled={busy}
-          onClick={() => void runRpc("compiler.optimize_swap", {})}
+          onClick={() => void runRpc("compiler.simd_hotswap", { elements: 65536 })}
           className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
         >
           <Gauge className="h-3.5 w-3.5 text-lime-400" />
-          PCWC Compiler Swap
+          SIMD PCWC Hot-Swap
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("percept.scattering_bench", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Gauge className="h-3.5 w-3.5 text-sky-400" />
+          Scattering + Tropical
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("causal.pomdp_plan", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Network className="h-3.5 w-3.5 text-amber-400" />
+          FCI-POMDP Safe Plan
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("rsi.autopoietic_cycle", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+          Autopoietic Safety RSI
         </button>
       </div>
 
       <div className="mt-auto border-t border-zinc-800/80 p-3 font-mono text-[10px] text-zinc-500">
-        <div>Rust · grain-cog-0008</div>
-        <div>Go · grain-cli-0008</div>
-        <div>TS · grain-app-0008</div>
+        <div>Rust · grain-cog-0009</div>
+        <div>Go · grain-cli-0009</div>
+        <div>TS · grain-app-0009</div>
       </div>
     </aside>
   );

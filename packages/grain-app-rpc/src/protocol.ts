@@ -1,7 +1,7 @@
-export const APP_VERSION_SERIAL = "grain-app-0008" as const;
-export const CLI_TARGET = "grain-cli-0008" as const;
-export const ENGINE_TARGET = "grain-cog-0008" as const;
-export const PROTOCOL_VERSION = "grain-rpc/0008" as const;
+export const APP_VERSION_SERIAL = "grain-app-0009" as const;
+export const CLI_TARGET = "grain-cli-0009" as const;
+export const ENGINE_TARGET = "grain-cog-0009" as const;
+export const PROTOCOL_VERSION = "grain-rpc/0009" as const;
 
 export type TransportKind = "stdio" | "unix" | "tcp";
 export type BurnsideKind = "necklace" | "cube" | "graph";
@@ -31,6 +31,7 @@ export const VALID_COMMAND_GROUPS = [
   "multimodal",
   "rsi",
   "cluster",
+  "swarm",
   "verifier",
   "kernel",
   "swe",
@@ -137,7 +138,7 @@ export function canLayerDependOn(fromLayer: AppLayer, toLayer: AppLayer): boolea
   return false;
 }
 
-// --- Wire result types matching grain-cog-0008 (grain-rpc/0008) ---
+// --- Wire result types matching grain-cog-0009 (grain-rpc/0009) ---
 
 export interface GrainVersionResult {
   version_serial: string;

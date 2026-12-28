@@ -1,5 +1,5 @@
 /-!
-# GrainAppProofs — Pure Zero-Import, Zero-Axiom (`axioms=[]`) Protocol & Architecture Specification for `grain-app` (`grain-app-0008`)
+# GrainAppProofs — Pure Zero-Import, Zero-Axiom (`axioms=[]`) Protocol & Architecture Specification for `grain-app` (`grain-app-0009`)
 
 Verifies wire-protocol invariants, clamp idempotence, IPC channel allowlists, and strict 4-layer
 dependency isolation (`rpc` → `bridge` → `desktop`, isolated `ui` → `rpc/protocol`) with **ZERO**
@@ -8,10 +8,10 @@ axioms and **ZERO** external Lean packages.
 
 namespace GrainAppProofs
 
-def appVersionSerial : String := "grain-app-0008"
-def cliTargetSerial : String := "grain-cli-0008"
-def engineTargetSerial : String := "grain-cog-0008"
-def protocolVersion : String := "grain-rpc/0008"
+def appVersionSerial : String := "grain-app-0009"
+def cliTargetSerial : String := "grain-cli-0009"
+def engineTargetSerial : String := "grain-cog-0009"
+def protocolVersion : String := "grain-rpc/0009"
 
 def clampTreeDepth (d : Nat) : Nat :=
   if d < 1 then 1 else if d > 10 then 10 else d
