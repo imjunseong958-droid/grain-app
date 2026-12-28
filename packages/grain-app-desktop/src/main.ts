@@ -15,7 +15,7 @@ function createWindow(): void {
     minWidth: 1024,
     minHeight: 680,
     backgroundColor: "#090b10",
-    title: "GRAIN-APP (grain-app-0007)",
+    title: "GRAIN-APP (grain-app-0008)",
     titleBarStyle: process.platform === "darwin" ? "hiddenInset" : "default",
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),

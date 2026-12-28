@@ -103,7 +103,7 @@ export function Sidebar() {
           disabled={busy}
           onClick={() =>
             void runRpc("cluster.consensus", {
-              message: [17, 42, 108, 255],
+              msg: [17, 42, 108, 255],
               corrupt_indices: [1, 6],
             })
           }
@@ -112,12 +112,80 @@ export function Sidebar() {
           <Network className="h-3.5 w-3.5 text-violet-400" />
           Byzantine RS(8,4)
         </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("rsi.wake_sleep", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Gauge className="h-3.5 w-3.5 text-emerald-400" />
+          Wake–Sleep RSI
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() =>
+            void runRpc("memory.sleep_consolidate", {
+              episode_masks: [7, 24],
+              num_attrs: 5,
+              query_mask: 3,
+            })
+          }
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Network className="h-3.5 w-3.5 text-sky-400" />
+          FCA Sleep Lattice
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("swe.self_host_bench", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Gauge className="h-3.5 w-3.5 text-rose-400" />
+          Self-Host 10-Bug SWE
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("percept.benchmark", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Gauge className="h-3.5 w-3.5 text-cyan-400" />
+          PPM/WAV Percept Bench
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() =>
+            void runRpc("cluster.sheaf_merge", { byzantine_nodes: [2, 6] })
+          }
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Network className="h-3.5 w-3.5 text-fuchsia-400" />
+          Byzantine Sheaf-Merge
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("compiler.optimize_swap", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Gauge className="h-3.5 w-3.5 text-lime-400" />
+          PCWC Compiler Swap
+        </button>
       </div>
 
       <div className="mt-auto border-t border-zinc-800/80 p-3 font-mono text-[10px] text-zinc-500">
-        <div>Rust · grain-cog-0007</div>
-        <div>Go · grain-cli-0007</div>
-        <div>TS · grain-app-0007</div>
+        <div>Rust · grain-cog-0008</div>
+        <div>Go · grain-cli-0008</div>
+        <div>TS · grain-app-0008</div>
       </div>
     </aside>
   );
