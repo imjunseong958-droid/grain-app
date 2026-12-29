@@ -16,20 +16,20 @@ test("bridge connects to local graind when available", async (t) => {
 
   try {
     const status = await bridge.getStatus();
-    assert.equal(status.appVersion, "grain-app-0013");
-    assert.equal(status.protocol, "grain-rpc/0013");
+    assert.equal(status.appVersion, "grain-app-0014");
+    assert.equal(status.protocol, "grain-rpc/0014");
     assert.equal(status.transport, "stdio");
     assert.equal(status.health?.status, "ok");
     assert.equal(status.health?.kv_cache_bytes, 0);
     assert.equal(status.health?.sgd_steps, 0);
-    assert.equal(status.version?.version_serial, "grain-cog-0013");
+    assert.equal(status.version?.version_serial, "grain-cog-0014");
 
     const verified = await bridge.callRpc<{ ok: boolean; passed: number; total: number }>(
       "grain.verify_all",
     );
     assert.equal(verified.ok, true);
-    assert.equal(verified.passed, 75);
-    assert.equal(verified.total, 75);
+    assert.equal(verified.passed, 81);
+    assert.equal(verified.total, 81);
 
     const ws = await bridge.callRpc<{ ok: boolean; strict_self_acceleration: boolean }>(
       "rsi.wake_sleep",
@@ -101,6 +101,19 @@ test("bridge connects to local graind when available", async (t) => {
       ntt_len: 64,
     });
     assert.equal(w9Simd.ok, true);
+
+    const w10Percept = await bridge.callRpc<{ ok: boolean }>("percept.four_obj_occluded_mtl_bench");
+    assert.equal(w10Percept.ok, true);
+
+    const w10Causal = await bridge.callRpc<{ ok: boolean }>("causal.cbf_clf_6d_taylor_jet_bench");
+    assert.equal(w10Causal.ok, true);
+
+    const w10Simd = await bridge.callRpc<{ ok: boolean }>("simd.4layer_2d_rns_ntt_bench", {
+      batch_images: 8,
+      image_dim: 32,
+      conv_ntt_dim: 16,
+    });
+    assert.equal(w10Simd.ok, true);
   } finally {
     await bridge.close();
   }
