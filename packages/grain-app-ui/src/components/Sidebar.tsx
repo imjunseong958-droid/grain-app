@@ -85,7 +85,7 @@ export function Sidebar() {
           className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
         >
           <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-          85-Engine Self-Test
+          87-Engine Self-Test
         </button>
 
         <button
@@ -131,6 +131,26 @@ export function Sidebar() {
         >
           <Gauge className="h-3.5 w-3.5 text-rose-400" />
           Proof-Carrying Self-RSI
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("core.rsi_discover_and_apply", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+          Multi-Kernel Path A RSI
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("core.rsi_artin_sos", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-fuchsia-400" />
+          Artin Rational SOS RSI
         </button>
 
         <button
