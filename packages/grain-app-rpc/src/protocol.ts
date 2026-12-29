@@ -1,7 +1,7 @@
-export const APP_VERSION_SERIAL = "grain-app-0010" as const;
-export const CLI_TARGET = "grain-cli-0010" as const;
-export const ENGINE_TARGET = "grain-cog-0010" as const;
-export const PROTOCOL_VERSION = "grain-rpc/0010" as const;
+export const APP_VERSION_SERIAL = "grain-app-0011" as const;
+export const CLI_TARGET = "grain-cli-0011" as const;
+export const ENGINE_TARGET = "grain-cog-0011" as const;
+export const PROTOCOL_VERSION = "grain-rpc/0011" as const;
 
 export type TransportKind = "stdio" | "unix" | "tcp";
 export type BurnsideKind = "necklace" | "cube" | "graph";
