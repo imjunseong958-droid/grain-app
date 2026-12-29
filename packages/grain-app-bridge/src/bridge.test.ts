@@ -28,8 +28,8 @@ test("bridge connects to local graind when available", async (t) => {
       "grain.verify_all",
     );
     assert.equal(verified.ok, true);
-    assert.equal(verified.passed, 85);
-    assert.equal(verified.total, 85);
+    assert.equal(verified.passed, 87);
+    assert.equal(verified.total, 87);
 
     const coreRet = await bridge.callRpc<{ ok: boolean; external_memory_promoted: boolean }>(
       "core.retrieve_specialize",
@@ -49,6 +49,18 @@ test("bridge connects to local graind when available", async (t) => {
     );
     assert.equal(realRsi.ok, true);
     assert.equal(realRsi.adversarial_patch_rejected, true);
+
+    const multiRsi = await bridge.callRpc<{ ok: boolean; kernels_discovered: number }>(
+      "core.rsi_discover_and_apply",
+    );
+    assert.equal(multiRsi.ok, true);
+    assert.ok(multiRsi.kernels_discovered >= 3);
+
+    const artinRsi = await bridge.callRpc<{ ok: boolean; motzkin_artin_sos_exact: boolean }>(
+      "core.rsi_artin_sos",
+    );
+    assert.equal(artinRsi.ok, true);
+    assert.equal(artinRsi.motzkin_artin_sos_exact, true);
 
     const coreMM = await bridge.callRpc<{ ok: boolean; cross_modal_consistent: boolean }>(
       "core.multimodal_specialize",
