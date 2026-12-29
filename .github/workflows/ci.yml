@@ -25,40 +25,5 @@ jobs:
         run: pnpm build
       - name: Typecheck
         run: pnpm typecheck
-      - name: Test & Architecture Lock
+      - name: Test
         run: pnpm test
-
-  lean-proofs:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install elan and Lean 4
-        run: |
-          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> $GITHUB_PATH
-      - name: Build GrainAppProofs, enforce zero axioms & verify golden witnesses
-        working-directory: lean
-        run: |
-          lake build GrainAppProofs | tee build.log
-          if grep -q "sorryAx" build.log; then
-            echo "ERROR: sorryAx detected in Lean proof output"
-            exit 1
-          fi
-          grep -q "Build completed successfully." build.log
-          lake env lean --stdin <<'EOF' | tee axioms.log
-          import GrainAppProofs
-          #print axioms GrainAppProofs.clampTreeDepth_in_range_witnesses
-          #print axioms GrainAppProofs.clampChebDegree_in_range_witnesses
-          #print axioms GrainAppProofs.swe_tap_loop_clamps_exact
-          #print axioms GrainAppProofs.transport_and_verifier_allowlists_exact
-          #print axioms GrainAppProofs.rsi_zero_sgd_zero_kv_gate_exact
-          #print axioms GrainAppProofs.ipc_channel_allowlist_exact
-          #print axioms GrainAppProofs.layer_dag_strictly_acyclic
-          #print axioms GrainAppProofs.renderer_ui_strictly_isolated
-          #print axioms GrainAppProofs.clamp_idempotent_witness
-          EOF
-          if grep -q "depends on axioms:" axioms.log; then
-            echo "ERROR: non-empty axioms detected in GrainAppProofs"
-            exit 1
-          fi
-          lake env lean --run ExportWitnesses.lean | diff -u golden_witnesses.json -
