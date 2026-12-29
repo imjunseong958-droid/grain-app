@@ -1,12 +1,12 @@
-# GRAIN-APP (`grain-app-0011`)
+# GRAIN-APP (`grain-app-0012`)
 
-**`grain-app`** is the standalone TypeScript Electron desktop control surface for [`grain-cog`](https://github.com/imjunseong958-droid/grain-cog) (`grain-cog-0011`) and [`grain-cli`](https://github.com/imjunseong958-droid/grain-cli) (`grain-cli-0011`), communicating with `graind` over NDJSON JSON-RPC 2.0 (`grain-rpc/0011`) via Unix domain sockets, stdio, or TCP.
+**`grain-app`** is the standalone TypeScript Electron desktop control surface for [`grain-cog`](https://github.com/imjunseong958-droid/grain-cog) (`grain-cog-0012`) and [`grain-cli`](https://github.com/imjunseong958-droid/grain-cli) (`grain-cli-0012`), communicating with `graind` over NDJSON JSON-RPC 2.0 (`grain-rpc/0012`) via Unix domain sockets, stdio, or TCP.
 
 ## Architecture
 
 - **Rust (`grain-cog`)** — 36-engine Zero-SGD / Zero-KV cognitive runtime (`graind`) + Lean 4 proofs.
-- **Go (`grain-cli`)** — Zero-dependency CLI & daemon controller (`grain-cli-0011`).
-- **TypeScript (`grain-app`)** — Local-first Electron desktop control plane (`grain-app-0011`):
+- **Go (`grain-cli`)** — Zero-dependency CLI & daemon controller (`grain-cli-0012`).
+- **TypeScript (`grain-app`)** — Local-first Electron desktop control plane (`grain-app-0012`):
   - `packages/grain-app-rpc` — Zero-external-dependency NDJSON JSON-RPC 2.0 client, protocol constants, and domain clamps matching `grain-cli/internal/rpc`.
   - `packages/grain-app-bridge` — Local host service managing `graind`/`grain-cli` binary discovery, daemon lifecycle, persistent RPC connections, and workspace Git diffs.
   - `packages/grain-app-desktop` — Electron Main + Preload exposing a strictly typed `window.grain` IPC surface (`contextIsolation: true`, `nodeIntegration: false`).
@@ -33,7 +33,7 @@ Environment overrides:
 - `GRAIN_CLI_BIN`: Explicit path to `grain` CLI binary.
 - `GRAIND_SOCKET`: Unix socket path (default `/tmp/graind.sock`).
 
-Releases and wire protocols follow 4-digit zero-padded serials (`grain-app-0011`, `grain-rpc/0011`), matching `grain-cog` and `grain-cli`.
+Releases and wire protocols follow 4-digit zero-padded serials (`grain-app-0012`, `grain-rpc/0012`), matching `grain-cog` and `grain-cli`.
 
 ## License
 

@@ -8,10 +8,10 @@ axioms and **ZERO** external Lean packages.
 
 namespace GrainAppProofs
 
-def appVersionSerial : String := "grain-app-0011"
-def cliTargetSerial : String := "grain-cli-0011"
-def engineTargetSerial : String := "grain-cog-0011"
-def protocolVersion : String := "grain-rpc/0011"
+def appVersionSerial : String := "grain-app-0012"
+def cliTargetSerial : String := "grain-cli-0012"
+def engineTargetSerial : String := "grain-cog-0012"
+def protocolVersion : String := "grain-rpc/0012"
 
 def clampTreeDepth (d : Nat) : Nat :=
   if d < 1 then 1 else if d > 10 then 10 else d

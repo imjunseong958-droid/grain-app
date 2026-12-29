@@ -20,10 +20,10 @@ export function TopBar() {
             GRAIN-APP
           </span>
           <span className="rounded bg-zinc-800/90 px-1.5 py-0.5 font-mono text-[11px] text-zinc-400">
-            {status?.appVersion ?? "grain-app-0011"}
+            {status?.appVersion ?? "grain-app-0012"}
           </span>
           <span className="hidden rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-[11px] text-zinc-500 sm:inline">
-            {status?.protocol ?? "grain-rpc/0011"}
+            {status?.protocol ?? "grain-rpc/0012"}
           </span>
         </div>
 
