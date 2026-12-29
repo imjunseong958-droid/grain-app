@@ -1,7 +1,7 @@
-export const APP_VERSION_SERIAL = "grain-app-0015" as const;
-export const CLI_TARGET = "grain-cli-0015" as const;
-export const ENGINE_TARGET = "grain-cog-0015" as const;
-export const PROTOCOL_VERSION = "grain-rpc/0015" as const;
+export const APP_VERSION_SERIAL = "grain-app-0016" as const;
+export const CLI_TARGET = "grain-cli-0016" as const;
+export const ENGINE_TARGET = "grain-cog-0016" as const;
+export const PROTOCOL_VERSION = "grain-rpc/0016" as const;
 
 export type TransportKind = "stdio" | "unix" | "tcp";
 export type BurnsideKind = "necklace" | "cube" | "graph";
@@ -27,6 +27,12 @@ export const VALID_COMMAND_GROUPS = [
   "verify",
   "daemon",
   "repl",
+  "chat",
+  "papers",
+  "gh",
+  "research",
+  "core",
+  "arxiv",
   "agent",
   "multimodal",
   "rsi",
@@ -113,6 +119,41 @@ export function isValidTransport(t: string): t is TransportKind {
   return t === "stdio" || t === "unix" || t === "tcp";
 }
 
+export const ALLOWED_PAPER_SOURCES = [
+  "all",
+  "arxiv",
+  "openalex",
+  "epmc",
+  "s2",
+] as const;
+
+export type PaperSource = (typeof ALLOWED_PAPER_SOURCES)[number];
+
+export function isAllowedPaperSource(source: string): source is PaperSource {
+  return (ALLOWED_PAPER_SOURCES as readonly string[]).includes(source);
+}
+
+export const ALLOWED_GH_ACTIONS = [
+  "status",
+  "issues",
+  "prs",
+  "search-repos",
+  "search-code",
+  "issue-create",
+] as const;
+
+export type GhAction = (typeof ALLOWED_GH_ACTIONS)[number];
+
+export function isAllowedGhAction(action: string): action is GhAction {
+  return (ALLOWED_GH_ACTIONS as readonly string[]).includes(action);
+}
+
+export function clampResearchRounds(r: number): number {
+  if (r < 1) return 1;
+  if (r > 16) return 16;
+  return Math.trunc(r);
+}
+
 export const ALLOWED_IPC_CHANNELS = [
   "grain:status",
   "grain:rpc",
@@ -121,6 +162,9 @@ export const ALLOWED_IPC_CHANNELS = [
   "grain:git:inspect",
   "grain:workspace:defaults",
   "grain:workspace:pick",
+  "grain:cli:papers",
+  "grain:cli:gh",
+  "grain:cli:research",
 ] as const;
 
 export type IpcChannel = (typeof ALLOWED_IPC_CHANNELS)[number];

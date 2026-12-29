@@ -1,5 +1,6 @@
-import { spawn } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import fs from "node:fs";
+import { promisify } from "node:util";
 import {
   APP_VERSION_SERIAL,
   CLI_TARGET,
@@ -11,7 +12,12 @@ import {
   PROTOCOL_VERSION,
   type PortStatsResult,
   type TransportKind,
+  clampResearchRounds,
+  isAllowedGhAction,
+  isAllowedPaperSource,
 } from "@grain/app-rpc";
+
+const execFileAsync = promisify(execFile);
 import {
   defaultPidFilePath,
   defaultSocketPath,
@@ -203,6 +209,85 @@ export class GrainBridge {
 
   async getWorkspaceGit(root: string): Promise<WorkspaceGitSnapshot> {
     return inspectWorkspaceGit(root);
+  }
+
+  private async runGrainCliJson(args: string[], timeoutMs = 45_000): Promise<unknown> {
+    const cliBin = discoverGrainCliBinary(this.explicitCli);
+    if (!cliBin) {
+      throw new Error("grain CLI binary not found (set GRAIN_CLI_BIN or build ../grain-cli)");
+    }
+    const { stdout } = await execFileAsync(cliBin, args, {
+      timeout: timeoutMs,
+      maxBuffer: 8 * 1024 * 1024,
+    });
+    return JSON.parse(stdout.trim()) as unknown;
+  }
+
+  async runCliPapers(opts: {
+    query: string;
+    source?: string;
+    max?: number;
+  }): Promise<unknown> {
+    const source = opts.source ?? "all";
+    if (!isAllowedPaperSource(source)) {
+      throw new Error(`Disallowed paper source: ${source}`);
+    }
+    const max = Math.max(1, Math.min(15, Math.trunc(opts.max ?? 3)));
+    return this.runGrainCliJson([
+      "papers",
+      "search",
+      "--query",
+      opts.query,
+      "--source",
+      source,
+      "--max",
+      String(max),
+    ]);
+  }
+
+  async runCliGh(opts: {
+    action: string;
+    repo?: string;
+    query?: string;
+    state?: string;
+    limit?: number;
+  }): Promise<unknown> {
+    if (!isAllowedGhAction(opts.action)) {
+      throw new Error(`Disallowed gh action: ${opts.action}`);
+    }
+    const args = ["gh", opts.action];
+    if (opts.repo) args.push("--repo", opts.repo);
+    if (opts.query) args.push("--query", opts.query);
+    if (opts.state) args.push("--state", opts.state);
+    if (opts.limit) args.push("--limit", String(Math.max(1, Math.min(30, Math.trunc(opts.limit)))));
+    return this.runGrainCliJson(args, 25_000);
+  }
+
+  async runCliResearch(opts: {
+    goal: string;
+    rounds?: number;
+    source?: string;
+    root?: string;
+  }): Promise<unknown> {
+    const source = opts.source ?? "all";
+    if (!isAllowedPaperSource(source)) {
+      throw new Error(`Disallowed paper source: ${source}`);
+    }
+    const rounds = clampResearchRounds(opts.rounds ?? 2);
+    const args = [
+      "research",
+      "run",
+      "--goal",
+      opts.goal,
+      "--rounds",
+      String(rounds),
+      "--source",
+      source,
+      "--max-papers",
+      "2",
+    ];
+    if (opts.root) args.push("--root", opts.root);
+    return this.runGrainCliJson(args, 120_000);
   }
 
   async resetClient(): Promise<void> {

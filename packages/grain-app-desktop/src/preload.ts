@@ -9,4 +9,10 @@ contextBridge.exposeInMainWorld("grain", {
   inspectGit: (root: string) => ipcRenderer.invoke("grain:git:inspect", root),
   getDefaultWorkspaces: () => ipcRenderer.invoke("grain:workspace:defaults"),
   pickWorkspace: () => ipcRenderer.invoke("grain:workspace:pick"),
+  searchPapers: (opts: { query: string; source?: string; max?: number }) =>
+    ipcRenderer.invoke("grain:cli:papers", opts),
+  runGh: (opts: { action: string; repo?: string; query?: string; state?: string; limit?: number }) =>
+    ipcRenderer.invoke("grain:cli:gh", opts),
+  runResearch: (opts: { goal: string; rounds?: number; source?: string; root?: string }) =>
+    ipcRenderer.invoke("grain:cli:research", opts),
 });

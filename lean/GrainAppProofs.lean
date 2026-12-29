@@ -8,10 +8,10 @@ axioms and **ZERO** external Lean packages.
 
 namespace GrainAppProofs
 
-def appVersionSerial : String := "grain-app-0015"
-def cliTargetSerial : String := "grain-cli-0015"
-def engineTargetSerial : String := "grain-cog-0015"
-def protocolVersion : String := "grain-rpc/0015"
+def appVersionSerial : String := "grain-app-0016"
+def cliTargetSerial : String := "grain-cli-0016"
+def engineTargetSerial : String := "grain-cog-0016"
+def protocolVersion : String := "grain-rpc/0016"
 
 def clampTreeDepth (d : Nat) : Nat :=
   if d < 1 then 1 else if d > 10 then 10 else d
@@ -43,6 +43,16 @@ def isValidTransport (t : String) : Bool :=
 def canPromoteRsi (prev curr sgd kv : Nat) : Bool :=
   Nat.ble prev curr && Nat.beq sgd 0 && Nat.beq kv 0
 
+def isAllowedPaperSource (s : String) : Bool :=
+  s == "all" || s == "arxiv" || s == "openalex" || s == "epmc" || s == "s2"
+
+def isAllowedGhAction (a : String) : Bool :=
+  a == "status" || a == "issues" || a == "prs" ||
+  a == "search-repos" || a == "search-code" || a == "issue-create"
+
+def clampResearchRounds (r : Nat) : Nat :=
+  if r < 1 then 1 else if r > 16 then 16 else r
+
 def isAllowedIpcChannel (ch : String) : Bool :=
   ch == "grain:status" ||
   ch == "grain:rpc" ||
@@ -50,7 +60,10 @@ def isAllowedIpcChannel (ch : String) : Bool :=
   ch == "grain:daemon:stop" ||
   ch == "grain:git:inspect" ||
   ch == "grain:workspace:defaults" ||
-  ch == "grain:workspace:pick"
+  ch == "grain:workspace:pick" ||
+  ch == "grain:cli:papers" ||
+  ch == "grain:cli:gh" ||
+  ch == "grain:cli:research"
 
 inductive AppLayer where
   | rpc

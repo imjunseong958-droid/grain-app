@@ -11,21 +11,30 @@ import {
   canPromoteRSI,
   clampChebDegree,
   clampLoopSteps,
+  clampResearchRounds,
   clampSweRounds,
   clampTapChannels,
   clampTapSteps,
   clampTreeDepth,
+  isAllowedGhAction,
+  isAllowedPaperSource,
   isAllowedVerifierKind,
   isValidBurnsideKind,
   isValidCommandGroup,
   isValidTransport,
 } from "./index.js";
 
-test("protocol serials are aligned to 0015", () => {
-  assert.equal(APP_VERSION_SERIAL, "grain-app-0015");
-  assert.equal(CLI_TARGET, "grain-cli-0015");
-  assert.equal(ENGINE_TARGET, "grain-cog-0015");
-  assert.equal(PROTOCOL_VERSION, "grain-rpc/0015");
+test("protocol serials are aligned to 0016", () => {
+  assert.equal(APP_VERSION_SERIAL, "grain-app-0016");
+  assert.equal(CLI_TARGET, "grain-cli-0016");
+  assert.equal(ENGINE_TARGET, "grain-cog-0016");
+  assert.equal(PROTOCOL_VERSION, "grain-rpc/0016");
+  assert.equal(isAllowedPaperSource("openalex"), true);
+  assert.equal(isAllowedPaperSource("paywall"), false);
+  assert.equal(isAllowedGhAction("issues"), true);
+  assert.equal(isAllowedGhAction("rm_rf"), false);
+  assert.equal(clampResearchRounds(0), 1);
+  assert.equal(clampResearchRounds(99), 16);
 });
 
 test("domain clamps and validators mirror grain-cli/internal/rpc", () => {

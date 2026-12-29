@@ -39,6 +39,10 @@ export interface WorkspaceGitSnapshot {
 }
 
 export type ComposerMode =
+  | "research.plan"
+  | "research.run"
+  | "papers.search"
+  | "gh.tool"
   | "agent.step"
   | "swe.localize"
   | "prover.verify_lean"
@@ -66,6 +70,20 @@ export interface GrainDesktopApi {
   inspectGit: (root: string) => Promise<WorkspaceGitSnapshot>;
   getDefaultWorkspaces: () => Promise<string[]>;
   pickWorkspace: () => Promise<string | null>;
+  searchPapers: (opts: { query: string; source?: string; max?: number }) => Promise<unknown>;
+  runGh: (opts: {
+    action: string;
+    repo?: string;
+    query?: string;
+    state?: string;
+    limit?: number;
+  }) => Promise<unknown>;
+  runResearch: (opts: {
+    goal: string;
+    rounds?: number;
+    source?: string;
+    root?: string;
+  }) => Promise<unknown>;
 }
 
 declare global {
