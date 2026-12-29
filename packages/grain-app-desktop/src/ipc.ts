@@ -1,8 +1,8 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { dialog, ipcMain, type BrowserWindow } from "electron";
 import type { GrainBridge } from "@grain/app-bridge";
+import { type BrowserWindow, dialog, ipcMain } from "electron";
 
 export function registerGrainIpc(
   bridge: GrainBridge,

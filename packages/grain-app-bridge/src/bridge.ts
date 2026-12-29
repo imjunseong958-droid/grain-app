@@ -4,11 +4,11 @@ import {
   APP_VERSION_SERIAL,
   CLI_TARGET,
   ENGINE_TARGET,
-  PROTOCOL_VERSION,
-  GrainRpcClient,
   type FockStatsResult,
   type GrainHealthResult,
+  GrainRpcClient,
   type GrainVersionResult,
+  PROTOCOL_VERSION,
   type PortStatsResult,
   type TransportKind,
 } from "@grain/app-rpc";
@@ -18,7 +18,7 @@ import {
   discoverGrainCliBinary,
   discoverGraindBinary,
 } from "./discovery.js";
-import { inspectWorkspaceGit, type WorkspaceGitSnapshot } from "./git.js";
+import { type WorkspaceGitSnapshot, inspectWorkspaceGit } from "./git.js";
 
 export interface BridgeStatus {
   appVersion: string;
@@ -164,7 +164,6 @@ export class GrainBridge {
     try {
       const health = await this.callRpc<GrainHealthResult>("grain.health");
       const version = await this.callRpc<GrainVersionResult>("grain.version");
-      const fockStats = await this.callRpc<FockStatsResult>("fock.stats");
       const portStats = await this.callRpc<PortStatsResult>("port.stats");
 
       return {
@@ -179,7 +178,7 @@ export class GrainBridge {
         transport: this.activeTransport,
         health,
         version,
-        fockStats,
+        fockStats: null,
         portStats,
       };
     } catch (err) {

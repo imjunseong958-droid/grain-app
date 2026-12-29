@@ -85,7 +85,7 @@ export function Sidebar() {
           className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
         >
           <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-          87-Engine Self-Test
+          85-Engine Self-Test
         </button>
 
         <button
@@ -116,37 +116,31 @@ export function Sidebar() {
         <button
           type="button"
           disabled={busy}
-          onClick={() => void runRpc("rsi.wake_sleep", {})}
+          onClick={() => void runRpc("core.retrieve_specialize", {})}
           className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
         >
-          <Gauge className="h-3.5 w-3.5 text-emerald-400" />
-          Wake–Sleep RSI
+          <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+          Core Retrieve Specialize
         </button>
 
         <button
           type="button"
           disabled={busy}
-          onClick={() =>
-            void runRpc("memory.sleep_consolidate", {
-              episode_masks: [7, 24],
-              num_attrs: 5,
-              query_mask: 3,
-            })
-          }
-          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
-        >
-          <Network className="h-3.5 w-3.5 text-sky-400" />
-          FCA Sleep Lattice
-        </button>
-
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => void runRpc("swe.self_host_bench", {})}
+          onClick={() => void runRpc("core.rsi_self_rewrite", {})}
           className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
         >
           <Gauge className="h-3.5 w-3.5 text-rose-400" />
-          Self-Host 10-Bug SWE
+          Proof-Carrying Self-RSI
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("core.multimodal_specialize", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Network className="h-3.5 w-3.5 text-sky-400" />
+          Multimodal Law Specialize
         </button>
 
         <button
@@ -157,18 +151,6 @@ export function Sidebar() {
         >
           <Gauge className="h-3.5 w-3.5 text-cyan-400" />
           PPM/WAV Percept Bench
-        </button>
-
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() =>
-            void runRpc("cluster.sheaf_merge", { byzantine_nodes: [2, 6] })
-          }
-          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
-        >
-          <Network className="h-3.5 w-3.5 text-fuchsia-400" />
-          Byzantine Sheaf-Merge
         </button>
 
         <button
@@ -199,16 +181,6 @@ export function Sidebar() {
         >
           <Network className="h-3.5 w-3.5 text-amber-400" />
           FCI-POMDP Safe Plan
-        </button>
-
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => void runRpc("rsi.autopoietic_cycle", {})}
-          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
-        >
-          <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-          Autopoietic Safety RSI
         </button>
 
         <button

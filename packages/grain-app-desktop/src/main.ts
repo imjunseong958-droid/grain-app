@@ -1,7 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { app, BrowserWindow } from "electron";
 import { GrainBridge } from "@grain/app-bridge";
+import { BrowserWindow, app } from "electron";
 import { registerGrainIpc } from "./ipc.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

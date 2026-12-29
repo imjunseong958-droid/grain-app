@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   APP_VERSION_SERIAL,
+  type AppLayer,
   CLI_TARGET,
   ENGINE_TARGET,
   PROTOCOL_VERSION,
@@ -13,7 +14,6 @@ import {
   clampTreeDepth,
   isAllowedIpcChannel,
   isValidTransport,
-  type AppLayer,
 } from "./protocol.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
