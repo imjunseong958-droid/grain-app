@@ -23,6 +23,26 @@ export function registerGrainIpc(
     bridge.getWorkspaceGit(root),
   );
 
+  ipcMain.handle(
+    "grain:cli:papers",
+    (_event, opts: { query: string; source?: string; max?: number }) =>
+      bridge.runCliPapers(opts),
+  );
+
+  ipcMain.handle(
+    "grain:cli:gh",
+    (
+      _event,
+      opts: { action: string; repo?: string; query?: string; state?: string; limit?: number },
+    ) => bridge.runCliGh(opts),
+  );
+
+  ipcMain.handle(
+    "grain:cli:research",
+    (_event, opts: { goal: string; rounds?: number; source?: string; root?: string }) =>
+      bridge.runCliResearch(opts),
+  );
+
   ipcMain.handle("grain:workspace:defaults", () => {
     const home = os.homedir();
     const candidates = [

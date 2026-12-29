@@ -1,4 +1,9 @@
-import { ALLOWED_VERIFIER_KINDS } from "@grain/app-rpc/protocol";
+import {
+  ALLOWED_GH_ACTIONS,
+  ALLOWED_PAPER_SOURCES,
+  ALLOWED_VERIFIER_KINDS,
+  PROTOCOL_VERSION,
+} from "@grain/app-rpc/protocol";
 import {
   CheckCircle2,
   ChevronDown,
@@ -13,6 +18,26 @@ import { useGrainStore } from "../store/useGrainStore.ts";
 import type { ComposerMode, TimelineEntry } from "../types/grain.d.ts";
 
 const MODES: Array<{ id: ComposerMode; label: string; placeholder: string }> = [
+  {
+    id: "research.plan",
+    label: "Research Plan",
+    placeholder: "Ask a research topic or goal (e.g. Zero-SGD Path B audio ASR / PDF layout)...",
+  },
+  {
+    id: "research.run",
+    label: "Research Loop",
+    placeholder: "Run autonomous multi-round paper fetch + graind verification loop for goal...",
+  },
+  {
+    id: "papers.search",
+    label: "Papers",
+    placeholder: "Search arXiv, OpenAlex, Europe PMC & Semantic Scholar (e.g. wavelet scattering)...",
+  },
+  {
+    id: "gh.tool",
+    label: "GitHub",
+    placeholder: "Optional query or owner/repo for selected GitHub action...",
+  },
   {
     id: "agent.step",
     label: "Agent Step",
@@ -139,10 +164,12 @@ function ResultCard({ entry }: { entry: TimelineEntry }) {
 }
 
 export function Timeline() {
-  const { activeWorkspace, mode, busy, timeline, setMode, runRpc, clearTimeline } =
+  const { activeWorkspace, mode, busy, timeline, setMode, runRpc, runTool, clearTimeline } =
     useGrainStore();
   const [input, setInput] = useState("");
   const [verifierKind, setVerifierKind] = useState<string>(ALLOWED_VERIFIER_KINDS[0]);
+  const [paperSource, setPaperSource] = useState<string>(ALLOWED_PAPER_SOURCES[0]);
+  const [ghAction, setGhAction] = useState<string>(ALLOWED_GH_ACTIONS[1]);
 
   const activeMeta = MODES.find((m) => m.id === mode) ?? MODES[0];
 
@@ -150,7 +177,39 @@ export function Timeline() {
     if (busy) return;
     const trimmed = input.trim();
 
-    if (mode === "agent.step") {
+    if (mode === "research.plan") {
+      if (!trimmed) return;
+      await runRpc("research.plan", {
+        goal: trimmed,
+        ...(activeWorkspace ? { root: activeWorkspace } : {}),
+      });
+    } else if (mode === "research.run") {
+      if (!trimmed || !window.grain) return;
+      await runTool(
+        "cli.research.run",
+        { goal: trimmed, source: paperSource, rounds: 2, root: activeWorkspace },
+        () =>
+          window.grain!.runResearch({
+            goal: trimmed,
+            source: paperSource,
+            rounds: 2,
+            ...(activeWorkspace ? { root: activeWorkspace } : {}),
+          }),
+      );
+    } else if (mode === "papers.search") {
+      if (!trimmed || !window.grain) return;
+      await runTool("cli.papers.search", { query: trimmed, source: paperSource, max: 3 }, () =>
+        window.grain!.searchPapers({ query: trimmed, source: paperSource, max: 3 }),
+      );
+    } else if (mode === "gh.tool") {
+      if (!window.grain) return;
+      const isSearch = ghAction === "search-repos" || ghAction === "search-code";
+      const opts = {
+        action: ghAction,
+        ...(isSearch ? { query: trimmed } : trimmed ? { repo: trimmed } : {}),
+      };
+      await runTool(`cli.gh.${ghAction}`, opts, () => window.grain!.runGh(opts));
+    } else if (mode === "agent.step") {
       if (!trimmed) return;
       await runRpc("agent.step", {
         goal: trimmed,
@@ -224,13 +283,14 @@ export function Timeline() {
           <div className="flex h-full flex-col items-center justify-center text-center">
             <div className="rounded-xl border border-zinc-800/80 bg-[#0d1017] px-6 py-5">
               <div className="font-mono text-xs uppercase tracking-widest text-emerald-400">
-                grain-rpc/0015 · Zero-SGD · Zero-KV
+                {PROTOCOL_VERSION} · Zero-SGD · Zero-KV
               </div>
               <p className="mt-2 max-w-md text-sm text-zinc-400">
-                Run an <span className="text-zinc-200">Agent Step</span>,{" "}
-                <span className="text-zinc-200">SWE Localize</span>, or{" "}
-                <span className="text-zinc-200">Lean 4 Prover</span> command directly
-                against your local <code className="text-emerald-300">graind</code> runtime.
+                Run a <span className="text-zinc-200">Research Plan / Loop</span>, search{" "}
+                <span className="text-zinc-200">Papers</span> (arXiv · OpenAlex · EPMC · S2), or
+                use <span className="text-zinc-200">GitHub</span> &{" "}
+                <span className="text-zinc-200">Lean 4 Prover</span> directly against{" "}
+                <code className="text-emerald-300">graind</code>.
               </p>
             </div>
           </div>
@@ -265,6 +325,34 @@ export function Timeline() {
               {ALLOWED_VERIFIER_KINDS.map((k) => (
                 <option key={k} value={k}>
                   {k}
+                </option>
+              ))}
+            </select>
+          ) : null}
+
+          {mode === "papers.search" || mode === "research.run" ? (
+            <select
+              value={paperSource}
+              onChange={(e) => setPaperSource(e.target.value)}
+              className="ml-auto rounded-md border border-zinc-700 bg-zinc-900 px-2 py-1 font-mono text-[11px] text-zinc-200"
+            >
+              {ALLOWED_PAPER_SOURCES.map((s) => (
+                <option key={s} value={s}>
+                  source: {s}
+                </option>
+              ))}
+            </select>
+          ) : null}
+
+          {mode === "gh.tool" ? (
+            <select
+              value={ghAction}
+              onChange={(e) => setGhAction(e.target.value)}
+              className="ml-auto rounded-md border border-zinc-700 bg-zinc-900 px-2 py-1 font-mono text-[11px] text-zinc-200"
+            >
+              {ALLOWED_GH_ACTIONS.map((a) => (
+                <option key={a} value={a}>
+                  gh: {a}
                 </option>
               ))}
             </select>

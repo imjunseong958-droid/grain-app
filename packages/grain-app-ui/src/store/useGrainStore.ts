@@ -30,6 +30,11 @@ interface GrainStore {
   setInspectorTab: (tab: InspectorTab) => void;
   toggleDaemon: () => Promise<void>;
   runRpc: (method: string, params?: Record<string, unknown>) => Promise<unknown>;
+  runTool: (
+    label: string,
+    params: Record<string, unknown>,
+    exec: () => Promise<unknown>,
+  ) => Promise<unknown>;
   runVerifyAll: () => Promise<void>;
   clearTimeline: () => void;
 }
@@ -43,7 +48,7 @@ export const useGrainStore = create<GrainStore>((set, get) => ({
   loadingStatus: false,
   workspaces: [],
   activeWorkspace: "",
-  mode: "agent.step",
+  mode: "research.plan",
   busy: false,
   timeline: [],
   verifyResult: null,
@@ -136,6 +141,39 @@ export const useGrainStore = create<GrainStore>((set, get) => ({
         id: uid(),
         timestamp: new Date().toLocaleTimeString(),
         method,
+        params,
+        durationMs: Math.round(performance.now() - startedAt),
+        ok: false,
+        error: (err as Error).message,
+      };
+      set((s) => ({ timeline: [entry, ...s.timeline] }));
+      return null;
+    } finally {
+      set({ busy: false });
+    }
+  },
+
+  runTool: async (label, params, exec) => {
+    set({ busy: true });
+    const startedAt = performance.now();
+    try {
+      const result = await exec();
+      const entry: TimelineEntry = {
+        id: uid(),
+        timestamp: new Date().toLocaleTimeString(),
+        method: label,
+        params,
+        durationMs: Math.round(performance.now() - startedAt),
+        ok: true,
+        result,
+      };
+      set((s) => ({ timeline: [entry, ...s.timeline] }));
+      return result;
+    } catch (err) {
+      const entry: TimelineEntry = {
+        id: uid(),
+        timestamp: new Date().toLocaleTimeString(),
+        method: label,
         params,
         durationMs: Math.round(performance.now() - startedAt),
         ok: false,
