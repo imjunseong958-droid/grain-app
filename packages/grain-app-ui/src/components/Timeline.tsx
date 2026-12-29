@@ -224,7 +224,7 @@ export function Timeline() {
           <div className="flex h-full flex-col items-center justify-center text-center">
             <div className="rounded-xl border border-zinc-800/80 bg-[#0d1017] px-6 py-5">
               <div className="font-mono text-xs uppercase tracking-widest text-emerald-400">
-                grain-rpc/0010 · Zero-SGD · Zero-KV
+                grain-rpc/0011 · Zero-SGD · Zero-KV
               </div>
               <p className="mt-2 max-w-md text-sm text-zinc-400">
                 Run an <span className="text-zinc-200">Agent Step</span>,{" "}
