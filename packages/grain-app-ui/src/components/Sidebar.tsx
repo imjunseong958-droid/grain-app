@@ -85,7 +85,7 @@ export function Sidebar() {
           className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
         >
           <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-          69-Engine Self-Test
+          75-Engine Self-Test
         </button>
 
         <button
@@ -300,12 +300,42 @@ export function Sidebar() {
           <Network className="h-3.5 w-3.5 text-rose-200" />
           Nonlinear Lie Taylor-Jet
         </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("symbolic.groebner_sos_prover", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-violet-100" />
+          Gröbner + SOS Lean 4
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("percept.three_obj_occluded_ltl_bench", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Gauge className="h-3.5 w-3.5 text-cyan-100" />
+          3-Obj 3D + LTL-DisCoCat
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("causal.cbf_4d_taylor_jet_bench", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Network className="h-3.5 w-3.5 text-rose-100" />
+          4D Nonlinear CBF-Zonotope
+        </button>
       </div>
 
       <div className="mt-auto border-t border-zinc-800/80 p-3 font-mono text-[10px] text-zinc-500">
-        <div>Rust · grain-cog-0012</div>
-        <div>Go · grain-cli-0012</div>
-        <div>TS · grain-app-0012</div>
+        <div>Rust · grain-cog-0013</div>
+        <div>Go · grain-cli-0013</div>
+        <div>TS · grain-app-0013</div>
       </div>
     </aside>
   );

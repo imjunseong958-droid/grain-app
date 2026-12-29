@@ -21,11 +21,11 @@ import {
   isValidTransport,
 } from "./index.js";
 
-test("protocol serials are aligned to 0012", () => {
-  assert.equal(APP_VERSION_SERIAL, "grain-app-0012");
-  assert.equal(CLI_TARGET, "grain-cli-0012");
-  assert.equal(ENGINE_TARGET, "grain-cog-0012");
-  assert.equal(PROTOCOL_VERSION, "grain-rpc/0012");
+test("protocol serials are aligned to 0013", () => {
+  assert.equal(APP_VERSION_SERIAL, "grain-app-0013");
+  assert.equal(CLI_TARGET, "grain-cli-0013");
+  assert.equal(ENGINE_TARGET, "grain-cog-0013");
+  assert.equal(PROTOCOL_VERSION, "grain-rpc/0013");
 });
 
 test("domain clamps and validators mirror grain-cli/internal/rpc", () => {
