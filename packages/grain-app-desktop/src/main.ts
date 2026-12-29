@@ -10,12 +10,12 @@ let mainWindow: BrowserWindow | null = null;
 
 function createWindow(): void {
   mainWindow = new BrowserWindow({
-    width: 1440,
-    height: 920,
-    minWidth: 1024,
-    minHeight: 680,
+    width: 1120,
+    height: 780,
+    minWidth: 760,
+    minHeight: 560,
     backgroundColor: "#090b10",
-    title: "GRAIN-APP (grain-app-0015)",
+    title: "GRAIN-APP (grain-app-0017)",
     titleBarStyle: process.platform === "darwin" ? "hiddenInset" : "default",
     webPreferences: {
       preload: path.join(__dirname, "preload.js"),
@@ -39,7 +39,7 @@ function createWindow(): void {
 }
 
 app.whenReady().then(() => {
-  registerGrainIpc(bridge, () => mainWindow);
+  registerGrainIpc(bridge);
   createWindow();
 
   app.on("activate", () => {

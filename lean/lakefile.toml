@@ -1,6 +1,0 @@
-name = "grain_app_proofs"
-version = "0.1.0"
-defaultTargets = ["GrainAppProofs"]
-
-[[lean_lib]]
-name = "GrainAppProofs"

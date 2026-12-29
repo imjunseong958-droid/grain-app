@@ -1,16 +1,15 @@
 {
   "name": "grain-app",
-  "version": "0.0.15",
+  "version": "0.17.0",
   "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "type": "module",
-  "description": "GRAIN-APP (grain-app-0015) — Native TypeScript Desktop Control Surface for GRAIN-COG over NDJSON JSON-RPC 2.0 (grain-rpc/0015)",
+  "description": "GRAIN-APP (grain-app-0017) — Minimal Desktop Chat Surface for GRAIN-COG over NDJSON JSON-RPC 2.0 (grain-rpc/0017)",
   "scripts": {
     "build": "pnpm --filter @grain/app-rpc build && pnpm --filter @grain/app-bridge build && pnpm --filter @grain/app-ui build && pnpm --filter @grain/app-desktop build",
     "lint": "biome lint packages",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "verify:lean": "(cd lean && lake build GrainAppProofs && lake env lean --run ExportWitnesses.lean | diff -u golden_witnesses.json -)",
     "dev:ui": "pnpm --filter @grain/app-ui dev",
     "dev:desktop": "pnpm --filter @grain/app-rpc build && pnpm --filter @grain/app-bridge build && pnpm --filter @grain/app-desktop dev",
     "start": "pnpm build && pnpm --filter @grain/app-desktop start",

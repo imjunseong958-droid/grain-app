@@ -1,89 +1,39 @@
-import type {
-  FockStatsResult,
-  GrainHealthResult,
-  GrainVerifyAllResult,
-  GrainVersionResult,
-  PortStatsResult,
-  TransportKind,
-} from "@grain/app-rpc/protocol";
+export interface ChatMessage {
+  role: "system" | "user" | "assistant";
+  content: string;
+}
 
-export interface BridgeStatus {
-  appVersion: string;
-  cliTarget: string;
-  engineTarget: string;
+export interface HealthResult {
+  status: string;
+  version_serial: string;
   protocol: string;
-  graindBin: string | null;
-  grainCliBin: string | null;
+  model: string | null;
+  history_len: number;
+}
+
+export interface DaemonStatus {
+  running: boolean;
   socketPath: string;
-  daemonRunning: boolean;
-  transport: TransportKind | "offline";
-  health: GrainHealthResult | null;
-  version: GrainVersionResult | null;
-  fockStats: FockStatsResult | null;
-  portStats: PortStatsResult | null;
-  error?: string;
+  graindBin: string | null;
+  health: HealthResult | null;
 }
 
-export interface GitFileStatus {
-  code: string;
-  path: string;
+export interface ChatSendResult {
+  reply: ChatMessage;
+  history_len: number;
 }
 
-export interface WorkspaceGitSnapshot {
-  isGitRepo: boolean;
-  root: string;
-  branch: string;
-  files: GitFileStatus[];
-  diff: string;
-  error?: string;
-}
-
-export type ComposerMode =
-  | "research.plan"
-  | "research.run"
-  | "papers.search"
-  | "gh.tool"
-  | "agent.step"
-  | "swe.localize"
-  | "prover.verify_lean"
-  | "verifier.run"
-  | "multimodal.step"
-  | "rsi.certify"
-  | "raw";
-
-export interface TimelineEntry {
-  id: string;
-  timestamp: string;
-  method: string;
-  params: Record<string, unknown>;
-  durationMs: number;
-  ok: boolean;
-  result?: unknown;
-  error?: string;
+export interface ChatHistoryResult {
+  messages: ChatMessage[];
 }
 
 export interface GrainDesktopApi {
-  getStatus: () => Promise<BridgeStatus>;
-  callRpc: <T = unknown>(method: string, params?: Record<string, unknown>) => Promise<T>;
-  startDaemon: () => Promise<{ started: boolean; pid?: number; socketPath: string }>;
-  stopDaemon: () => Promise<{ stopped: boolean; pid?: number }>;
-  inspectGit: (root: string) => Promise<WorkspaceGitSnapshot>;
-  getDefaultWorkspaces: () => Promise<string[]>;
-  pickWorkspace: () => Promise<string | null>;
-  searchPapers: (opts: { query: string; source?: string; max?: number }) => Promise<unknown>;
-  runGh: (opts: {
-    action: string;
-    repo?: string;
-    query?: string;
-    state?: string;
-    limit?: number;
-  }) => Promise<unknown>;
-  runResearch: (opts: {
-    goal: string;
-    rounds?: number;
-    source?: string;
-    root?: string;
-  }) => Promise<unknown>;
+  status(): Promise<DaemonStatus>;
+  startDaemon(): Promise<DaemonStatus>;
+  stopDaemon(): Promise<DaemonStatus>;
+  sendMessage(message: string): Promise<ChatSendResult>;
+  getHistory(): Promise<ChatHistoryResult>;
+  resetChat(): Promise<{ reset: boolean }>;
 }
 
 declare global {
@@ -91,5 +41,3 @@ declare global {
     grain?: GrainDesktopApi;
   }
 }
-
-export type { GrainVerifyAllResult };

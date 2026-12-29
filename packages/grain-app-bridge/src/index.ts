@@ -1,3 +1,7 @@
-export * from "./discovery.js";
-export * from "./git.js";
-export * from "./bridge.js";
+export { GrainBridge, type DaemonStatus } from "./bridge.js";
+export {
+  defaultPidFilePath,
+  defaultSocketPath,
+  discoverGrainCliBinary,
+  discoverGraindBinary,
+} from "./discovery.js";
