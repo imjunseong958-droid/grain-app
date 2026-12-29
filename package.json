@@ -1,10 +1,10 @@
 {
   "name": "grain-app",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "type": "module",
-  "description": "GRAIN-APP (grain-app-0009) — Native TypeScript Desktop Control Surface for GRAIN-COG over NDJSON JSON-RPC 2.0 (grain-rpc/0009)",
+  "description": "GRAIN-APP (grain-app-0010) — Native TypeScript Desktop Control Surface for GRAIN-COG over NDJSON JSON-RPC 2.0 (grain-rpc/0010)",
   "scripts": {
     "build": "pnpm --filter @grain/app-rpc build && pnpm --filter @grain/app-bridge build && pnpm --filter @grain/app-ui build && pnpm --filter @grain/app-desktop build",
     "lint": "biome lint packages",

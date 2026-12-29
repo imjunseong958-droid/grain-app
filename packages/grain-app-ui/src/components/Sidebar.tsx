@@ -85,7 +85,7 @@ export function Sidebar() {
           className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
         >
           <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
-          51-Engine Self-Test
+          57-Engine Self-Test
         </button>
 
         <button
@@ -210,12 +210,42 @@ export function Sidebar() {
           <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
           Autopoietic Safety RSI
         </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("prover.egraph_lean_bench", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-violet-400" />
+          E-Graph → Lean 4 Prover
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("percept.se2_discocat_bench", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Gauge className="h-3.5 w-3.5 text-cyan-400" />
+          SE(2) + DisCoCat QA
+        </button>
+
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => void runRpc("causal.zonotope_cyclic_bench", {})}
+          className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-zinc-300 transition hover:bg-zinc-800/70 disabled:opacity-40"
+        >
+          <Network className="h-3.5 w-3.5 text-rose-400" />
+          Zonotope POMDP + Cyclic
+        </button>
       </div>
 
       <div className="mt-auto border-t border-zinc-800/80 p-3 font-mono text-[10px] text-zinc-500">
-        <div>Rust · grain-cog-0009</div>
-        <div>Go · grain-cli-0009</div>
-        <div>TS · grain-app-0009</div>
+        <div>Rust · grain-cog-0010</div>
+        <div>Go · grain-cli-0010</div>
+        <div>TS · grain-app-0010</div>
       </div>
     </aside>
   );
