@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { ALLOWED_VERIFIER_KINDS } from "@grain/app-rpc/protocol";
 import {
   CheckCircle2,
   ChevronDown,
@@ -8,7 +8,7 @@ import {
   Trash2,
   XCircle,
 } from "lucide-react";
-import { ALLOWED_VERIFIER_KINDS } from "@grain/app-rpc/protocol";
+import { useState } from "react";
 import { useGrainStore } from "../store/useGrainStore.ts";
 import type { ComposerMode, TimelineEntry } from "../types/grain.d.ts";
 

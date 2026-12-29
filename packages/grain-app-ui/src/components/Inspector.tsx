@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { Cpu, Database, GitBranch, RefreshCw, Search } from "lucide-react";
-import { useGrainStore, type InspectorTab } from "../store/useGrainStore.ts";
+import { useState } from "react";
+import { type InspectorTab, useGrainStore } from "../store/useGrainStore.ts";
 
 const TABS: Array<{ id: InspectorTab; label: string; icon: typeof Cpu }> = [
   { id: "engine", label: "Engine", icon: Cpu },
@@ -137,34 +137,39 @@ export function Inspector() {
                 type="button"
                 disabled={busy || !fockKey.trim() || !fockVal.trim()}
                 onClick={() => {
-                  void runRpc("fock.write", { key: fockKey, value: fockVal, tags: ["app"] });
-                  setFockKey("");
-                  setFockVal("");
+                  void runRpc("core.retrieve_from_dir", {
+                    dir: activeWorkspace ?? ".",
+                    target_var: fockKey,
+                    topics: fockVal
+                      .split(",")
+                      .map((s) => s.trim())
+                      .filter(Boolean),
+                  });
                 }}
                 className="w-full rounded bg-emerald-600/90 py-1.5 text-xs font-medium text-white hover:bg-emerald-500 disabled:opacity-40"
               >
-                Write Entry
+                Retrieve &amp; Specialize
               </button>
             </div>
 
             <div className="space-y-2 rounded-lg border border-zinc-800/80 bg-[#0f131b] p-3">
               <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
-                Query Fock Store
+                Path A Core Probe
               </div>
               <div className="flex gap-1.5">
                 <input
                   value={fockQuery}
                   onChange={(e) => setFockQuery(e.target.value)}
-                  placeholder="Query string..."
+                  placeholder="Optional note..."
                   className="flex-1 rounded border border-zinc-800 bg-zinc-950 px-2 py-1 font-mono text-xs text-zinc-100"
                 />
                 <button
                   type="button"
-                  disabled={busy || !fockQuery.trim()}
-                  onClick={() => void runRpc("fock.query", { query: fockQuery, top_k: 5 })}
+                  disabled={busy}
+                  onClick={() => void runRpc("core.retrieve_specialize", {})}
                   className="rounded bg-zinc-800 px-2.5 py-1 text-xs text-zinc-200 hover:bg-zinc-700 disabled:opacity-40"
                 >
-                  Query
+                  Run Core
                 </button>
               </div>
             </div>

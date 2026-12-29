@@ -28,14 +28,14 @@ test("bridge connects to local graind when available", async (t) => {
       "grain.verify_all",
     );
     assert.equal(verified.ok, true);
-    assert.equal(verified.passed, 87);
-    assert.equal(verified.total, 87);
+    assert.equal(verified.passed, 85);
+    assert.equal(verified.total, 85);
 
-    const ws = await bridge.callRpc<{ ok: boolean; strict_self_acceleration: boolean }>(
-      "rsi.wake_sleep",
+    const coreRet = await bridge.callRpc<{ ok: boolean; external_memory_promoted: boolean }>(
+      "core.retrieve_specialize",
     );
-    assert.equal(ws.ok, true);
-    assert.equal(ws.strict_self_acceleration, true);
+    assert.equal(coreRet.ok, true);
+    assert.equal(coreRet.external_memory_promoted, false);
 
     const cmp = await bridge.callRpc<{ ok: boolean; hot_swapped: boolean }>(
       "compiler.simd_hotswap",
@@ -44,11 +44,17 @@ test("bridge connects to local graind when available", async (t) => {
     assert.equal(cmp.ok, true);
     assert.equal(cmp.hot_swapped, true);
 
-    const autoRsi = await bridge.callRpc<{ ok: boolean; safety_violations_blocked: number }>(
-      "rsi.autopoietic_cycle",
+    const realRsi = await bridge.callRpc<{ ok: boolean; adversarial_patch_rejected: boolean }>(
+      "core.rsi_self_rewrite",
     );
-    assert.equal(autoRsi.ok, true);
-    assert.equal(autoRsi.safety_violations_blocked, 5);
+    assert.equal(realRsi.ok, true);
+    assert.equal(realRsi.adversarial_patch_rejected, true);
+
+    const coreMM = await bridge.callRpc<{ ok: boolean; cross_modal_consistent: boolean }>(
+      "core.multimodal_specialize",
+    );
+    assert.equal(coreMM.ok, true);
+    assert.equal(coreMM.cross_modal_consistent, true);
 
     const w6Prover = await bridge.callRpc<{ ok: boolean }>("prover.egraph_lean_bench");
     assert.equal(w6Prover.ok, true);
