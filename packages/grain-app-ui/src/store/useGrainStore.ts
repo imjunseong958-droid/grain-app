@@ -84,6 +84,20 @@ export function useGrainStore() {
     }
   }, []);
 
+  const ingestFact = useCallback(async (text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed || !window.grain) return;
+    setBusy(true);
+    try {
+      await window.grain.searchIngest(`note-${Date.now()}`, trimmed);
+      setError(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setBusy(false);
+    }
+  }, []);
+
   return {
     status,
     messages,
@@ -94,5 +108,6 @@ export function useGrainStore() {
     stopDaemon,
     sendMessage,
     resetChat,
+    ingestFact,
   };
 }

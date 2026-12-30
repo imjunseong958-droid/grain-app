@@ -34,6 +34,7 @@ export interface GrainDesktopApi {
   sendMessage(message: string): Promise<ChatSendResult>;
   getHistory(): Promise<ChatHistoryResult>;
   resetChat(): Promise<{ reset: boolean }>;
+  searchIngest(id: string, text: string): Promise<{ doc_count: number; corpus_bytes: number }>;
 }
 
 declare global {

@@ -109,6 +109,10 @@ export class GrainRpcClient {
     return this.call<{ reset: boolean }>("chat.reset");
   }
 
+  searchIngest(id: string, text: string): Promise<{ doc_count: number; corpus_bytes: number }> {
+    return this.call<{ doc_count: number; corpus_bytes: number }>("search.ingest", { id, text });
+  }
+
   close(): void {
     if (this.closed) return;
     this.closed = true;

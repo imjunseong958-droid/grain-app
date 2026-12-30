@@ -96,6 +96,14 @@ export class GrainBridge {
     return client.chatReset();
   }
 
+  async searchIngest(
+    id: string,
+    text: string,
+  ): Promise<{ doc_count: number; corpus_bytes: number }> {
+    const client = await this.ensureClient();
+    return client.searchIngest(id, text);
+  }
+
   async close(): Promise<void> {
     this.dropClient();
   }
