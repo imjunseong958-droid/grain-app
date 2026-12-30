@@ -8,4 +8,7 @@ export function registerGrainIpc(bridge: GrainBridge): void {
   ipcMain.handle("grain:sendMessage", (_ev, message: string) => bridge.sendMessage(message));
   ipcMain.handle("grain:getHistory", () => bridge.getHistory());
   ipcMain.handle("grain:resetChat", () => bridge.resetChat());
+  ipcMain.handle("grain:searchIngest", (_ev, id: string, text: string) =>
+    bridge.searchIngest(id, text),
+  );
 }

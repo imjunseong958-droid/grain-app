@@ -3,9 +3,19 @@ import { TopBar } from "./components/TopBar";
 import { useGrainStore } from "./store/useGrainStore";
 
 export function App() {
-  const { status, messages, busy, error, startDaemon, stopDaemon, sendMessage, resetChat } =
-    useGrainStore();
+  const {
+    status,
+    messages,
+    busy,
+    error,
+    startDaemon,
+    stopDaemon,
+    sendMessage,
+    resetChat,
+    ingestFact,
+  } = useGrainStore();
   const [input, setInput] = useState("");
+  const [factInput, setFactInput] = useState("");
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -13,6 +23,14 @@ export function App() {
     const next = input;
     setInput("");
     void sendMessage(next);
+  };
+
+  const handleIngest = (e: FormEvent) => {
+    e.preventDefault();
+    if (!factInput.trim() || busy) return;
+    const next = factInput;
+    setFactInput("");
+    void ingestFact(next);
   };
 
   return (
@@ -24,6 +42,29 @@ export function App() {
         onStop={() => void stopDaemon()}
         onReset={() => void resetChat()}
       />
+
+      <form
+        onSubmit={handleIngest}
+        className="border-b border-zinc-900 bg-zinc-950/80 px-6 py-2"
+      >
+        <div className="mx-auto flex max-w-3xl gap-2">
+          <input
+            type="text"
+            value={factInput}
+            onChange={(e) => setFactInput(e.target.value)}
+            placeholder="Index a fact into GRAIN FM-Index search engine..."
+            disabled={busy}
+            className="flex-1 rounded border border-zinc-800 bg-zinc-900/70 px-3 py-1.5 text-xs text-zinc-200 placeholder-zinc-500 focus:border-zinc-600 focus:outline-none disabled:opacity-50"
+          />
+          <button
+            type="submit"
+            disabled={busy || !factInput.trim()}
+            className="rounded border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 hover:bg-zinc-800 disabled:opacity-40"
+          >
+            Index Fact
+          </button>
+        </div>
+      </form>
 
       <main className="flex-1 overflow-y-auto px-6 py-6">
         <div className="mx-auto flex max-w-3xl flex-col gap-4">
