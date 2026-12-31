@@ -11,4 +11,7 @@ export function registerGrainIpc(bridge: GrainBridge): void {
   ipcMain.handle("grain:searchIngest", (_ev, id: string, text: string) =>
     bridge.searchIngest(id, text),
   );
+  ipcMain.handle("grain:rpcCall", (_ev, method: string, params?: unknown) =>
+    bridge.rpcCall(method, params),
+  );
 }
