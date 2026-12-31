@@ -104,6 +104,11 @@ export class GrainBridge {
     return client.searchIngest(id, text);
   }
 
+  async rpcCall<T = unknown>(method: string, params?: unknown): Promise<T> {
+    const client = await this.ensureClient();
+    return client.call<T>(method, params);
+  }
+
   async close(): Promise<void> {
     this.dropClient();
   }

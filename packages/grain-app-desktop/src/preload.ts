@@ -8,4 +8,5 @@ contextBridge.exposeInMainWorld("grain", {
   getHistory: () => ipcRenderer.invoke("grain:getHistory"),
   resetChat: () => ipcRenderer.invoke("grain:resetChat"),
   searchIngest: (id: string, text: string) => ipcRenderer.invoke("grain:searchIngest", id, text),
+  rpcCall: (method: string, params?: unknown) => ipcRenderer.invoke("grain:rpcCall", method, params),
 });
