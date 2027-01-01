@@ -6,33 +6,30 @@ import { useGrainStore } from "./store/useGrainStore";
 
 const STARTERS = [
   {
-    title: "Exact Calculus Verification",
-    subtitle: "Symbolic derivative & math invariant check",
-    prompt: "d/dx of f(x) = 4x^3 - 2x^2 + 7x - 1",
+    title: "Write a Story",
+    subtitle: "Continue a narrative from a short prompt",
+    prompt: "One day, a little girl named Lily ",
   },
   {
-    title: "Live Metal Q4 GPU Bench",
-    subtitle: "136-block Q4 stack & 1.07P atlas on Apple Silicon",
-    prompt: "/metal",
-  },
-  {
-    title: "Lean 4 E-Graph Auto-Proof",
-    subtitle: "Synthesize algebraic proof tactics live",
-    prompt: "/prove",
-  },
-  {
-    title: "FM-Index Korean Knowledge",
-    subtitle: "Index & retrieve verbatim facts with KV = 0 B",
+    title: "Save to Memory",
+    subtitle: "Store a note or fact for instant retrieval",
     prompt: "/ingest 한국의 수도는 서울이며 한강이 도심을 가로질러 흐른다.",
+  },
+  {
+    title: "Draft Code",
+    subtitle: "Generate or sketch a function",
+    prompt: "Write a concise Rust function that computes Fibonacci numbers iteratively.",
+  },
+  {
+    title: "Explain a Concept",
+    subtitle: "Break down an idea clearly and concisely",
+    prompt: "Explain why orthogonal transformations preserve vector norms in plain terms.",
   },
 ];
 
 export function App() {
   const {
     status,
-    metalStatus,
-    lastMetalBench,
-    last1PBench,
     threads,
     activeThreadId,
     messages,
@@ -41,7 +38,6 @@ export function App() {
     error,
     startDaemon,
     stopDaemon,
-    runMetalBench,
     sendMessage,
     newThread,
     selectThread,
@@ -50,8 +46,21 @@ export function App() {
 
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [input, setInput] = useState("");
+  const [thinkingSecs, setThinkingSecs] = useState(0);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!busy) {
+      setThinkingSecs(0);
+      return;
+    }
+    const t0 = Date.now();
+    const id = window.setInterval(() => {
+      setThinkingSecs((Date.now() - t0) / 1000);
+    }, 100);
+    return () => window.clearInterval(id);
+  }, [busy]);
 
   useEffect(() => {
     if (messages.length > 0 || busy) {
@@ -93,29 +102,24 @@ export function App() {
     <div className="flex h-screen bg-[#111116] text-zinc-100">
       <Sidebar
         open={sidebarOpen}
+        running={status?.running ?? false}
         threads={threads}
         activeThreadId={activeThreadId}
         indexedDocs={indexedDocs}
-        metalStatus={metalStatus}
-        lastMetalBench={lastMetalBench}
-        last1PBench={last1PBench}
         busy={busy}
         onNewThread={() => void newThread()}
         onSelectThread={selectThread}
         onIngestFact={(t) => void ingestFact(t)}
-        onRunMetalBench={() => void runMetalBench()}
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar
           status={status}
-          metalStatus={metalStatus}
           sidebarOpen={sidebarOpen}
           busy={busy}
           onToggleSidebar={() => setSidebarOpen((v) => !v)}
           onStart={() => void startDaemon()}
           onStop={() => void stopDaemon()}
-          onRunMetalBench={() => void runMetalBench()}
         />
 
         <main className="flex-1 overflow-y-auto px-6 py-6">
@@ -126,10 +130,10 @@ export function App() {
                   ◆
                 </div>
                 <h1 className="text-xl font-semibold tracking-tight text-zinc-100">
-                  How can GRAIN help you?
+                  How can I help you today?
                 </h1>
                 <p className="mt-1.5 text-xs text-zinc-400">
-                  Unified 1.07P Native Cognitive Core · 0% Qwen · KV Cache 0 B · Apple Silicon Metal Q4
+                  Local cognitive core with instant memory
                 </p>
                 <div className="mt-8 grid w-full max-w-2xl grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {STARTERS.map((card) => (
@@ -155,9 +159,14 @@ export function App() {
             )}
 
             {busy ? (
-              <div className="flex items-center gap-2 text-xs text-zinc-400">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-violet-400" />
-                <span>Computing on GRAIN Core…</span>
+              <div className="flex items-center gap-2.5 pl-10 text-xs text-zinc-400">
+                <span className="flex items-center gap-1">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-violet-400" />
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-violet-400 [animation-delay:150ms]" />
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-violet-400 [animation-delay:300ms]" />
+                </span>
+                <span>Thinking…</span>
+                <span className="text-[11px] text-zinc-500">({thinkingSecs.toFixed(1)}s)</span>
               </div>
             ) : null}
 
@@ -181,7 +190,7 @@ export function App() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Message GRAIN… (⌘K · /metal · /prove · /ingest <fact>)"
+              placeholder="Message GRAIN… (⌘K · /ingest <note> · /new)"
               disabled={busy}
               className="w-full resize-none bg-transparent px-3 py-1.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none disabled:opacity-50"
             />

@@ -67,6 +67,8 @@ function CodeBlock({ lang, body }: { lang: string; body: string }) {
 }
 
 export function MessageBubble({ message }: MessageBubbleProps) {
+  const [copied, setCopied] = useState(false);
+
   if (message.role === "user") {
     return (
       <div className="flex justify-end">
@@ -78,8 +80,14 @@ export function MessageBubble({ message }: MessageBubbleProps) {
   }
 
   const blocks = parseBlocks(message.content);
+  const handleCopyMsg = () => {
+    void navigator.clipboard?.writeText(message.content);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1400);
+  };
+
   return (
-    <div className="flex items-start gap-3">
+    <div className="group flex items-start gap-3">
       <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-violet-500/15 text-xs font-bold text-violet-300">
         ◆
       </div>
@@ -93,35 +101,22 @@ export function MessageBubble({ message }: MessageBubbleProps) {
                 {b.body
                   .split("\n")
                   .map((line, offset) => ({ line, key: `${b.id}-${offset}-${line.slice(0, 12)}` }))
-                  .map(({ line, key }) =>
-                    line.startsWith("[Verified]") ? (
-                      <div key={key} className="my-0.5 flex items-baseline gap-2">
-                        <span className="inline-flex shrink-0 items-center rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-                          ✓ Verified
-                        </span>
-                        <span>{line.slice("[Verified]".length).trim()}</span>
-                      </div>
-                    ) : (
-                      <div key={key}>{line || "\u00A0"}</div>
-                    ),
-                  )}
+                  .map(({ line, key }) => (
+                    <div key={key}>{line || "\u00A0"}</div>
+                  ))}
               </div>
             ),
           )}
         </div>
-        {message.latencyMs !== undefined || message.dynamics ? (
-          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[10px] text-zinc-500">
-            {message.latencyMs !== undefined ? <span>{message.latencyMs.toFixed(1)} ms</span> : null}
-            <span>· KV {message.kvCacheBytes ?? 0} B</span>
-            {message.dynamics ? (
-              <>
-                <span>· H¹ {message.dynamics.h1_obstruction.toFixed(3)}</span>
-                <span>· FM hits {message.dynamics.retrieval_hits}</span>
-                <span>· patches {message.dynamics.patch_count}</span>
-              </>
-            ) : null}
-          </div>
-        ) : null}
+        <div className="mt-1.5 flex items-center gap-2 opacity-0 transition group-hover:opacity-100">
+          <button
+            type="button"
+            onClick={handleCopyMsg}
+            className="rounded px-1.5 py-0.5 text-[10px] text-zinc-500 transition hover:bg-white/[0.06] hover:text-zinc-200"
+          >
+            {copied ? "Copied" : "Copy"}
+          </button>
+        </div>
       </div>
     </div>
   );
