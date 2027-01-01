@@ -1,35 +1,28 @@
 import { type FormEvent, useState } from "react";
 import type { ChatThread } from "../store/useGrainStore";
-import type { MetalInferQ4Result, MetalQuery1PResult, MetalStatusResult } from "../types/grain";
 
 interface SidebarProps {
   open: boolean;
+  running: boolean;
   threads: ChatThread[];
   activeThreadId: string;
   indexedDocs: number;
-  metalStatus: MetalStatusResult | null;
-  lastMetalBench: MetalInferQ4Result | null;
-  last1PBench: MetalQuery1PResult | null;
   busy: boolean;
   onNewThread: () => void;
   onSelectThread: (id: string) => void;
   onIngestFact: (text: string) => void;
-  onRunMetalBench: () => void;
 }
 
 export function Sidebar({
   open,
+  running,
   threads,
   activeThreadId,
   indexedDocs,
-  metalStatus,
-  lastMetalBench,
-  last1PBench,
   busy,
   onNewThread,
   onSelectThread,
   onIngestFact,
-  onRunMetalBench,
 }: SidebarProps) {
   const [filter, setFilter] = useState("");
   const [factInput, setFactInput] = useState("");
@@ -56,9 +49,6 @@ export function Sidebar({
             ◆
           </span>
           <span className="text-sm font-semibold tracking-tight text-zinc-100">GRAIN</span>
-          <span className="rounded bg-white/[0.05] px-1.5 py-0.5 text-[10px] font-medium text-zinc-400">
-            1.07P
-          </span>
         </div>
       </div>
 
@@ -111,15 +101,15 @@ export function Sidebar({
 
       <form onSubmit={handleIngest} className="border-t border-white/[0.06] p-3">
         <div className="mb-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-          <span>FM-Index Live Search</span>
-          <span className="text-violet-400">{indexedDocs} docs</span>
+          <span>Memory</span>
+          <span className="text-violet-400">{indexedDocs} notes</span>
         </div>
         <div className="flex gap-1.5">
           <input
             type="text"
             value={factInput}
             onChange={(e) => setFactInput(e.target.value)}
-            placeholder="Index fact..."
+            placeholder="Add note to memory..."
             disabled={busy}
             className="min-w-0 flex-1 rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-1 text-xs text-zinc-200 placeholder-zinc-500 focus:border-violet-500/50 focus:outline-none"
           />
@@ -133,25 +123,12 @@ export function Sidebar({
         </div>
       </form>
 
-      <div className="border-t border-white/[0.06] p-3">
-        <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
-          <div className="flex items-center justify-between text-[11px]">
-            <span className="font-medium text-zinc-300">
-              {metalStatus?.available ? `⚡ ${metalStatus.device ?? "Metal Q4"}` : "CPU Native"}
-            </span>
-            <button
-              type="button"
-              onClick={onRunMetalBench}
-              disabled={busy}
-              className="text-[10px] font-medium text-violet-400 hover:text-violet-300 disabled:opacity-40"
-            >
-              Bench
-            </button>
-          </div>
-          <div className="mt-1 flex items-center justify-between text-[10px] text-zinc-500">
-            <span>{lastMetalBench ? `${lastMetalBench.tok_per_s.toFixed(0)} tok/s` : "KV Cache 0 B"}</span>
-            <span>{last1PBench ? `1P ${last1PBench.us_per_query.toFixed(1)} µs` : "0% Qwen"}</span>
-          </div>
+      <div className="border-t border-white/[0.06] px-4 py-2.5">
+        <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${running ? "bg-emerald-400" : "bg-zinc-600"}`}
+          />
+          <span>{running ? "Local Engine · Ready" : "Local Engine · Offline"}</span>
         </div>
       </div>
     </aside>
