@@ -43,7 +43,7 @@ export class GrainBridge {
 
     const bin = discoverGraindBinary();
     if (!bin) {
-      throw new Error("graind binary not found (build ../grain-cog or set GRAIND_BIN)");
+      throw new Error("graind binary not found (build ../grain-engine or set GRAIND_BIN)");
     }
 
     const child = spawn(bin, ["serve", "--socket", this.socketPath], {

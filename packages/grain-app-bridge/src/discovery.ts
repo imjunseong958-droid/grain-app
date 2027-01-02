@@ -42,6 +42,13 @@ export function discoverGraindBinary(explicit?: string): string | null {
   const home = os.homedir();
   const cwd = process.cwd();
   const candidates = [
+    path.resolve(cwd, "../grain-engine/target/release/graind"),
+    path.resolve(cwd, "../grain-engine/target/debug/graind"),
+    path.resolve(cwd, "../../grain-engine/target/release/graind"),
+    path.resolve(cwd, "../../grain-engine/target/debug/graind"),
+    path.join(home, "grain-engine/target/release/graind"),
+    path.join(home, "grain-engine/target/debug/graind"),
+    path.join(home, ".local/bin/graind"),
     path.resolve(cwd, "../grain-cog/target/release/graind"),
     path.resolve(cwd, "../grain-cog/target/debug/graind"),
     path.resolve(cwd, "../../grain-cog/target/release/graind"),
