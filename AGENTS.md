@@ -40,10 +40,17 @@
     Keep the formulation self-contained and abstract (omit secrets, customer data, and unnecessary proprietary internals), and cite the issue URL in your reply or PR. If `gh issue create` is refused (some cloud agent sessions allow only the REST API), send the same title and body with `gh api repos/{owner}/{repo}/issues -f title="<title>" -F body=@-`. If no issue can be created, include the formatted entry and command in your reply or PR instead of a repo file.
 <!-- END lim_agent -->
 
-<!-- Managed conventions aligned with grain-cog and grain-cli -->
+## 4-Repo Boundaries
+
+- `grain-app` (public): Desktop UI.
+- `grain-cli` (public): CLI & orchestration.
+- `grain-engine` (public): Inference runtime & serving daemon (no training, core research, or model proofs).
+- `grain-model` (private): Model research, formal proofs, Kill-Tests, and training (no serving daemon or UI).
+
+<!-- Managed conventions aligned with grain-engine and grain-cli -->
 ## Versioning & Protocol Alignment
 
-- Version releases and wire protocols with 4-digit zero-padded serials matching `grain-cog` and `grain-cli` (`grain-app-0007`, `grain-cli-0007`, `grain-cog-0007`, `grain-rpc/0007`).
+- Version releases and wire protocols with 4-digit zero-padded serials matching `grain-engine` and `grain-cli` (`grain-app-0007`, `grain-cli-0007`, `grain-engine-0007`, `grain-rpc/0007`).
 - Keep `packages/grain-app-rpc` strictly zero-external-dependency (Node.js built-ins only), mirroring `grain-cli/internal/rpc` clamping and allowlist invariants.
 - Keep execution, process spawning, and filesystem access inside `packages/grain-app-bridge` / `packages/grain-app-desktop`; `packages/grain-app-ui` must only import `@grain/app-rpc/protocol` and talk through the typed preload IPC bridge (`architecture_lock.test.ts` enforces the 4-layer DAG).
 - Keep all Lean 4 proofs in `lean/GrainAppProofs.lean` pure zero-axiom (`0 sorryAx`, zero external Lean packages) and keep `lean/golden_witnesses.json` bit-for-bit synced with `ExportWitnesses.lean`.
